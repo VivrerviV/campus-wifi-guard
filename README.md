@@ -193,7 +193,7 @@ CI 在 GitHub Actions 的 `windows-latest` 与 `ubuntu-latest` 上运行；Linux
 3. **本项目**负责驻留段：`CampusWiFiGuard-Monitor` 每 10 秒轻量探测，运行中掉线、会话过期或被门户拦截时自动回连并按需重新认证，在线时近零占用；
 4. 网络恢复后，RustDesk / ToDesk / 向日葵 / RDP 等**远程控制程序**即可从外部接入。
 
-组合使用时：开机任务装 `win-wifi-portal-autologin` 的 `install_autostart.cmd`（可选 `enable_autologon.cmd`），常驻监控装本项目的 `cmd\install.cmd`；两个项目各自配置 `config.json` 并各自保存一份 DPAPI 凭据。图形验证码仍需人工输入一次。更完整的链路说明见 [GitHub 主页](https://github.com/VivrerviV)。
+组合使用时：开机任务装 `win-wifi-portal-autologin` 的 `install_autostart.cmd`（可选 `enable_autologon.cmd`），常驻监控装本项目的 `cmd\install.cmd`；两个项目各自配置 `config.json` 并各自保存一份 DPAPI 凭据。图形验证码仍需人工输入一次。更完整的链路说明与部署步骤见 [portal-wifi-remote-kit](https://github.com/VivrerviV/portal-wifi-remote-kit)。
 
 ## 限制与合规提示
 
