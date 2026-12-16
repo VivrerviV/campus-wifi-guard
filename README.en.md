@@ -87,7 +87,7 @@ The monitor task starts only after a user signs in to the desktop and deliberate
 3. **Campus WiFi Guard** covers the resident phase: `CampusWiFiGuard-Monitor` probes every 10 seconds and reconnects / re-authenticates after drops, session expiry or portal interception, with near-zero idle cost;
 4. Once the network is back, a remote-control app (RustDesk, ToDesk, Sunlogin, RDP, ...) can connect from outside.
 
-In this setup, install `install_autostart.cmd` (and optionally `enable_autologon.cmd`) from win-wifi-portal-autologin for the boot phase, and `cmd\install.cmd` from this project for the resident monitor. Each project has its own `config.json` and its own DPAPI-encrypted credentials. Graphical captchas still require one manual input. See [portal-wifi-remote-kit](https://github.com/VivrerviV/portal-wifi-remote-kit) for the full chain and deployment steps.
+In this setup, install `install_autostart.cmd` (and optionally `enable_autologon.cmd`) from win-wifi-portal-autologin for the boot phase, and `cmd\install.cmd` from this project for the resident monitor. Each project has its own `config.json` and its own DPAPI-encrypted credentials. The boot-phase project also ships a **one-click master switch** (`switch_on.cmd` / `switch_off.cmd` / `switch_status.cmd`) that toggles Windows auto-logon and the `WiFiPortal-AutoLogin` task together without deleting configuration or credentials, and without affecting this project's `CampusWiFiGuard-Monitor` task. Graphical captchas still require one manual input. See [portal-wifi-remote-kit](https://github.com/VivrerviV/portal-wifi-remote-kit) for the full chain and deployment steps.
 
 ## Limitations & Compliance
 
