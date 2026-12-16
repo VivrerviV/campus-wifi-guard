@@ -1,0 +1,17 @@
+{
+  "name": "campus-wifi-guard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lightweight Windows campus Wi-Fi watchdog with captive-portal detection and automatic login",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test:core": "node tests/monitor_core.test.js",
+    "test:srun": "node tests/srun.test.js",
+    "test:auth": "node tests/auth_worker.integration.test.js",
+    "test:py": "python tests/test_monitor_daemon.py",
+    "test": "node tests/monitor_core.test.js && node tests/srun.test.js && node tests/auth_worker.integration.test.js && python tests/test_monitor_daemon.py"
+  }
+}

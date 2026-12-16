@@ -1,0 +1,24 @@
+# Local configuration & secrets
+config.json
+credentials.dat
+
+# Runtime state & logs
+logs/
+monitor_state.json
+monitor_state.json.tmp
+monitor.pid
+run.lock
+browser-profile/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
