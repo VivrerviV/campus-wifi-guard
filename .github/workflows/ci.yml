@@ -15,9 +15,9 @@ jobs:
           - os: windows-latest
             node: 22
             python: "3.9"
-          - os: ubuntu-latest
+          - os: windows-latest
             node: 22
-            python: "3.9"
+            python: "3.12"
           - os: ubuntu-latest
             node: 22
             python: "3.12"
