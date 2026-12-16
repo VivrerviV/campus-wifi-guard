@@ -184,6 +184,17 @@ python tests/test_monitor_daemon.py
 
 CI 在 GitHub Actions 的 `windows-latest` 与 `ubuntu-latest` 上运行；Linux 仅做核心逻辑与 Python 单元测试，Windows 额外运行 DPAPI 端到端集成测试。
 
+## 搭配使用：网页认证 Wi-Fi 下的远程开机与远程控制
+
+本项目的后台监控是“用户登录桌面后”才启动的计划任务，且不修改 Windows 自动登录设置——这正是它与 [win-wifi-portal-autologin](https://github.com/VivrerviV/win-wifi-portal-autologin) 的衔接点：
+
+1. **外接自动开机硬件**（远程开机插座、开机卡等）给主机上电；
+2. [win-wifi-portal-autologin](https://github.com/VivrerviV/win-wifi-portal-autologin) 负责开机段：可选的 Windows 自动登录直达桌面；`auto_login.js` 等待 USB 无线网卡就绪、完全无信号时最多重启一次、连接目标 Wi-Fi 并完成首次门户认证；
+3. **本项目**负责驻留段：`CampusWiFiGuard-Monitor` 每 10 秒轻量探测，运行中掉线、会话过期或被门户拦截时自动回连并按需重新认证，在线时近零占用；
+4. 网络恢复后，RustDesk / ToDesk / 向日葵 / RDP 等**远程控制程序**即可从外部接入。
+
+组合使用时：开机任务装 `win-wifi-portal-autologin` 的 `install_autostart.cmd`（可选 `enable_autologon.cmd`），常驻监控装本项目的 `cmd\install.cmd`；两个项目各自配置 `config.json` 并各自保存一份 DPAPI 凭据。图形验证码仍需人工输入一次。更完整的链路说明见 [GitHub 主页](https://github.com/VivrerviV)。
+
 ## 限制与合规提示
 
 - 仅支持 Windows；仅支持网页门户认证，不支持 802.1X 企业认证、客户端证书、必须用学校客户端或小程序的场景。

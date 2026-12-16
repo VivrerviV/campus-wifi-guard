@@ -78,6 +78,17 @@ python tests/test_monitor_daemon.py
 
 All tests use temporary directories and local random ports; they never touch the project's `config.json`, credentials, or scheduled tasks.
 
+## Pairing: unattended remote startup on portal-authenticated Wi-Fi
+
+The monitor task starts only after a user signs in to the desktop and deliberately leaves Windows auto-logon untouched — which is where it dovetails with [win-wifi-portal-autologin](https://github.com/VivrerviV/win-wifi-portal-autologin):
+
+1. External power-on hardware (remote smart plug / power-on card, etc.) powers up the PC;
+2. [win-wifi-portal-autologin](https://github.com/VivrerviV/win-wifi-portal-autologin) covers the boot phase: optional Windows auto-logon straight to the desktop, then `auto_login.js` waits for the USB Wi-Fi adapter, reboots at most once when no SSID is visible, connects the target Wi-Fi and completes the first portal login;
+3. **Campus WiFi Guard** covers the resident phase: `CampusWiFiGuard-Monitor` probes every 10 seconds and reconnects / re-authenticates after drops, session expiry or portal interception, with near-zero idle cost;
+4. Once the network is back, a remote-control app (RustDesk, ToDesk, Sunlogin, RDP, ...) can connect from outside.
+
+In this setup, install `install_autostart.cmd` (and optionally `enable_autologon.cmd`) from win-wifi-portal-autologin for the boot phase, and `cmd\install.cmd` from this project for the resident monitor. Each project has its own `config.json` and its own DPAPI-encrypted credentials. Graphical captchas still require one manual input. See the [GitHub profile](https://github.com/VivrerviV) for the full chain.
+
 ## Limitations & Compliance
 
 - Windows only; web portal authentication only (no 802.1X, client certificates, or vendor apps/mini-programs).
